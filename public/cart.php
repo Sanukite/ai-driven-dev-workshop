@@ -28,6 +28,9 @@ if (isPost()) {
     }
     if ($error === '') {
         unset($_SESSION['checkout']);
+        if (!$_SESSION['cart']) {
+            unset($_SESSION['gift_wrap']);
+        }
         redirect('/cart.php');
     }
 }
@@ -57,12 +60,13 @@ pageStart('カート');
         <button name="action" value="remove" class="link" formnovalidate>削除</button>
     </form>
 </article>
-<?php endforeach; $shipping = shippingFee($subtotal); ?>
+<?php endforeach; $shipping = shippingFee($subtotal); $giftFee = giftFee($_SESSION['gift_wrap'] ?? false); ?>
 <section class="summary">
     <p>商品合計 <b><?= yen($subtotal) ?></b></p>
     <p>送料 <b><?= yen($shipping) ?></b></p>
     <p><?= $shipping === 0 ? '送料無料です。' : 'あと' . number_format(5000 - $subtotal) . '円で送料無料です。' ?></p>
-    <p>お支払い合計 <strong><?= yen($subtotal + $shipping) ?></strong></p>
+    <?php if ($giftFee): ?><p>のし付きギフト包装 <b><?= yen($giftFee) ?></b></p><?php endif; ?>
+    <p>お支払い合計 <strong><?= yen($subtotal + $shipping + $giftFee) ?></strong></p>
     <a class="button" href="/checkout.php">注文手続きへ</a>
 </section>
 <?php endif; pageEnd(); ?>
