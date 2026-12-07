@@ -25,7 +25,7 @@ docker compose exec shop bash bin/setup.sh
 
 ## 演習の途中で終了ブランチに合流したとき
 
-終了状態を取り込んだら、`bash bin/setup.sh` を実行します。手元のDocker環境では `docker compose exec shop bash bin/setup.sh` です。既存の注文を残してデータベースに包装料の列を追加し、見本の地酒の税区分を更新します。
+終了状態を取り込んだら、`bash bin/setup.sh` を実行します。手元のDocker環境では `docker compose exec shop bash bin/setup.sh` です。既存の注文を残してデータベースに包装料とクーポンの列を追加し、見本の地酒の税区分を更新します。
 
 ## 初期データに戻す
 

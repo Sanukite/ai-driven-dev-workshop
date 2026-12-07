@@ -24,7 +24,7 @@ function cartSignature(array $rows): string
 {
     $lines = [];
     foreach ($rows as $row) {
-        $lines[] = [$row['id'], $row['unit'], $row['quantity']];
+        $lines[] = [$row['id'], $row['unit'], $row['quantity'], $row['tax_class']];
     }
     return hash('sha256', serialize($lines));
 }
@@ -38,6 +38,7 @@ function createOrder(
     string $date,
     string $note,
     bool $giftWrap = false,
+    string $coupon = '',
 ): int {
     $pdo = db();
     $pdo->beginTransaction();
@@ -47,7 +48,6 @@ function createOrder(
         if (!$rows || count($rows) !== count($cart) || !hash_equals($quote, cartSignature($rows))) {
             throw new DomainException('カートの内容または価格が変わりました。金額を確認してください。');
         }
-        $subtotal = 0;
         foreach ($rows as $row) {
             if ($row['quantity'] < 1 || $row['quantity'] > MAX_QUANTITY_PER_PRODUCT) {
                 throw new DomainException('同じ商品は1注文につき1〜' . MAX_QUANTITY_PER_PRODUCT . '個で指定してください。');
@@ -57,15 +57,15 @@ function createOrder(
                     $row['name'] . 'の在庫が足りません。カートで数量を変更してください。',
                 );
             }
-            $subtotal += $row['unit'] * $row['quantity'];
         }
-        $shipping = shippingFee($subtotal);
-        $giftFee = giftFee($giftWrap);
-        $total = $subtotal + $shipping + $giftFee;
+        $amounts = orderAmounts($rows, $giftWrap, $coupon);
+        $total = paidTotal($amounts);
         $reference = dummyPayment($key, $total);
         query(
-            'INSERT INTO orders (member_id,checkout_key,payment_reference,ordered_at,address,delivery_date,note,subtotal,shipping,gift_fee) VALUES (?,?,?,NOW(),?,?,?,?,?,?)',
-            [$member, $key, $reference, $address, $date ?: null, $note, $subtotal, $shipping, $giftFee],
+            'INSERT INTO orders (member_id,checkout_key,payment_reference,ordered_at,address,delivery_date,note,subtotal,coupon_code,discount,shipping,gift_fee)
+             VALUES (?,?,?,NOW(),?,?,?,?,?,?,?,?)',
+            [$member, $key, $reference, $address, $date ?: null, $note, $amounts['subtotal'], $coupon,
+                $amounts['discount'], $amounts['shipping'], $amounts['gift_fee']],
         );
         $id = (int) $pdo->lastInsertId();
         foreach ($rows as $row) {

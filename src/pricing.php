@@ -15,3 +15,34 @@ function shippingFee(int $subtotal): int
 {
     return $subtotal >= 5000 ? 0 : 880;
 }
+
+const DISCOUNT_COUPON = 'SANUKI10';
+
+function orderAmounts(array $rows, bool $giftWrap, string $coupon): array
+{
+    if ($coupon !== '' && $coupon !== DISCOUNT_COUPON) {
+        throw new DomainException('クーポンコードを確認してください。');
+    }
+    $subtotal = 0;
+    $eligible = 0;
+    foreach ($rows as $row) {
+        $line = $row['unit'] * $row['quantity'];
+        $subtotal += $line;
+        if ($row['tax_class'] !== 'お酒') {
+            $eligible += $line;
+        }
+    }
+    $discount = $coupon === DISCOUNT_COUPON ? intdiv($eligible, 10) : 0;
+    return [
+        'subtotal' => $subtotal,
+        'coupon_code' => $coupon,
+        'discount' => $discount,
+        'shipping' => shippingFee($subtotal - $discount),
+        'gift_fee' => giftFee($giftWrap),
+    ];
+}
+
+function paidTotal(array $amounts): int
+{
+    return $amounts['subtotal'] - $amounts['discount'] + $amounts['shipping'] + $amounts['gift_fee'];
+}

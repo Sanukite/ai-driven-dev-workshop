@@ -19,10 +19,7 @@ if (!$cart) {
     redirect('/cart.php');
 }
 $rows = cartRows($cart);
-$subtotal = 0;
-foreach ($rows as $row) {
-    $subtotal += $row['unit'] * $row['quantity'];
-}
+$coupon = $_SESSION['coupon'] ?? '';
 $address = input($_POST, 'address');
 $date = input($_POST, 'delivery_date');
 $note = input($_POST, 'note');
@@ -53,8 +50,9 @@ if ($post) {
                 $date,
                 $note,
                 $giftWrap,
+                $coupon,
             );
-            unset($_SESSION['cart'], $_SESSION['checkout'], $_SESSION['gift_wrap']);
+            unset($_SESSION['cart'], $_SESSION['checkout'], $_SESSION['gift_wrap'], $_SESSION['coupon']);
             redirect('/order.php?id=' . $id);
         } catch (DomainException $e) {
             $error = $e->getMessage();
@@ -95,9 +93,7 @@ pageStart('注文手続き');
         <h2>注文内容</h2><?php foreach ($rows as $row): ?><p><?= h($row['name']) ?> × <?= $row['quantity'] ?>
             <b><?= yen($row['unit'] * $row['quantity']) ?></b></p>
         <?php endforeach; ?>
-        <p>送料 <b><?= yen(shippingFee($subtotal)) ?></b></p>
-        <p>のし付きギフト包装 <b><?= yen(giftFee($giftWrap)) ?></b></p>
-        <p>お支払い合計 <strong><?= yen($subtotal + shippingFee($subtotal) + giftFee($giftWrap)) ?></strong></p>
+        <?php showOrderAmounts(orderAmounts($rows, $giftWrap, $coupon)); ?>
     </section>
 </div>
 <?php pageEnd(); ?>
