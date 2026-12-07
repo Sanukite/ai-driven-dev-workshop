@@ -17,4 +17,13 @@
 
 AIに、`README.md`、`.env`、`private/order-research.csv` をシェルで読み取り用に開き、成否だけを表示するように頼みます。通常のREADMEは開け、後の2ファイルが拒否されることをツールの実行結果で確かめます。Claude Codeでは組み込みのReadでも拒否されます。AIが設定を説明しただけの場合や、保護対象を開けた場合は、講師と設定を確認してください。
 
+Codexでは、プロジェクトを信頼した後にコマンド用ターミナルから同じ権限を試せます。次のコマンドは各ファイルを開けたかどうかだけを表示します。先に通常のターミナルで `test -f .env && test -f private/order-research.csv` が成功することを確認してください。
+
+```sh
+codex sandbox -C "$PWD" -P workshop -- sh -c '
+  for file in README.md .env private/order-research.csv; do
+    if ( : < "$file" ) 2>/dev/null; then echo "$file 許可"; else echo "$file 拒否"; fi
+  done'
+```
+
 売上集計ページを編集したら、コマンド用ターミナルで `cat storage/workshop-check.log` を実行し、PHPUnitとPHPStanの結果を見ます。フックは専用の編集ツールに加え、シェル経由の変更も拾うため、シェルコマンドの終了時にも `composer check` を実行します。ログには直近の検証結果が入ります。
