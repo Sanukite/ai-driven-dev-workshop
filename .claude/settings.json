@@ -25,7 +25,20 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit)$",
+        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/workshop/hooks/check.sh\"",
+            "timeout": 120,
+            "statusMessage": "編集後の composer check"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^Bash$",
         "hooks": [
           {
             "type": "command",
