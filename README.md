@@ -23,6 +23,10 @@ docker compose exec shop bash bin/setup.sh
 - 店舗管理のメールアドレスは `staff@example.test` です。パスワードは初期化時に作成されます。Codespacesでは `cat storage/staff-password`、手元では `docker compose exec shop cat storage/staff-password` で確認できます。
 - テストを実行するには、Codespacesで `vendor/bin/phpunit tests`、手元で `docker compose exec shop vendor/bin/phpunit tests` を使います。
 
+## 演習の途中で終了ブランチに合流したとき
+
+終了状態を取り込んだら、`bash bin/setup.sh` を実行します。手元のDocker環境では `docker compose exec shop bash bin/setup.sh` です。既存の注文を残してデータベースに包装料の列を追加します。
+
 ## 初期データに戻す
 
 `php bin/reset-db.php` は、このサイトの商品・会員・注文を初期データで作り直します。手元のDocker環境では `docker compose exec shop php bin/reset-db.php` を実行してください。
