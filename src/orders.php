@@ -59,11 +59,7 @@ function createOrder(
             }
             $subtotal += $row['unit'] * $row['quantity'];
         }
-        $netSubtotal = 0;
-        foreach ($rows as $row) {
-            $netSubtotal += $row['base_price'] * $row['quantity'];
-        }
-        $shipping = shippingFee($netSubtotal);
+        $shipping = shippingFee($subtotal);
         $giftFee = giftFee($giftWrap);
         $total = $subtotal + $shipping + $giftFee;
         $reference = dummyPayment($key, $total);
