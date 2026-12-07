@@ -16,7 +16,7 @@ pageStart('売上集計');
         <table>
             <thead><tr>
                 <th scope="col">注文月</th><th scope="col">注文数</th><th scope="col">商品合計</th>
-                <th scope="col">値引き額</th><th scope="col">送料</th><th scope="col">包装料</th><th scope="col">お支払い合計</th>
+                <th scope="col">値引き額</th><th scope="col">通常送料</th><th scope="col">クール便</th><th scope="col">包装料</th><th scope="col">お支払い合計</th>
             </tr></thead>
             <tbody>
             <?php foreach ($months as $month): ?>
@@ -26,6 +26,7 @@ pageStart('売上集計');
                     <td><?= yen((int) $month['products_total']) ?></td>
                     <td><?= yen((int) $month['discount_total']) ?></td>
                     <td><?= yen((int) $month['shipping_total']) ?></td>
+                    <td><?= yen((int) $month['cold_total']) ?></td>
                     <td><?= yen((int) $month['gift_total']) ?></td>
                     <td><?= yen((int) $month['paid_total']) ?></td>
                 </tr>

@@ -25,9 +25,13 @@ function orderAmounts(array $rows, bool $giftWrap, string $coupon): array
     }
     $subtotal = 0;
     $eligible = 0;
+    $hasChilled = false;
     foreach ($rows as $row) {
         $line = $row['unit'] * $row['quantity'];
         $subtotal += $line;
+        if ($row['chilled']) {
+            $hasChilled = true;
+        }
         if ($row['tax_class'] !== 'お酒') {
             $eligible += $line;
         }
@@ -38,11 +42,12 @@ function orderAmounts(array $rows, bool $giftWrap, string $coupon): array
         'coupon_code' => $coupon,
         'discount' => $discount,
         'shipping' => shippingFee($subtotal - $discount),
+        'cold_fee' => $hasChilled ? 330 : 0,
         'gift_fee' => giftFee($giftWrap),
     ];
 }
 
 function paidTotal(array $amounts): int
 {
-    return $amounts['subtotal'] - $amounts['discount'] + $amounts['shipping'] + $amounts['gift_fee'];
+    return $amounts['subtotal'] - $amounts['discount'] + $amounts['shipping'] + $amounts['cold_fee'] + $amounts['gift_fee'];
 }

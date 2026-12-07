@@ -24,7 +24,7 @@ function cartSignature(array $rows): string
 {
     $lines = [];
     foreach ($rows as $row) {
-        $lines[] = [$row['id'], $row['unit'], $row['quantity'], $row['tax_class']];
+        $lines[] = [$row['id'], $row['unit'], $row['quantity'], $row['tax_class'], $row['chilled']];
     }
     return hash('sha256', serialize($lines));
 }
@@ -62,10 +62,10 @@ function createOrder(
         $total = paidTotal($amounts);
         $reference = dummyPayment($key, $total);
         query(
-            'INSERT INTO orders (member_id,checkout_key,payment_reference,ordered_at,address,delivery_date,note,subtotal,coupon_code,discount,shipping,gift_fee)
-             VALUES (?,?,?,NOW(),?,?,?,?,?,?,?,?)',
+            'INSERT INTO orders (member_id,checkout_key,payment_reference,ordered_at,address,delivery_date,note,subtotal,coupon_code,discount,shipping,cold_fee,gift_fee)
+             VALUES (?,?,?,NOW(),?,?,?,?,?,?,?,?,?)',
             [$member, $key, $reference, $address, $date ?: null, $note, $amounts['subtotal'], $coupon,
-                $amounts['discount'], $amounts['shipping'], $amounts['gift_fee']],
+                $amounts['discount'], $amounts['shipping'], $amounts['cold_fee'], $amounts['gift_fee']],
         );
         $id = (int) $pdo->lastInsertId();
         foreach ($rows as $row) {

@@ -9,8 +9,9 @@ function monthlySales(): array
                 SUM(subtotal) AS products_total,
                 SUM(discount) AS discount_total,
                 SUM(shipping) AS shipping_total,
+                SUM(cold_fee) AS cold_total,
                 SUM(gift_fee) AS gift_total,
-                SUM(subtotal - discount + shipping + gift_fee) AS paid_total
+                SUM(subtotal - discount + shipping + cold_fee + gift_fee) AS paid_total
          FROM orders
          GROUP BY month
          ORDER BY month DESC"

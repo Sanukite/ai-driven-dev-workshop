@@ -78,7 +78,7 @@ pageStart('カート');
 </form>
 <section class="summary">
     <?php showOrderAmounts($amounts); ?>
-    <p><?= $amounts['shipping'] === 0 ? '送料無料です。' : '商品合計（値引き後）があと' . number_format(5000 - ($amounts['subtotal'] - $amounts['discount'])) . '円で送料無料です。' ?></p>
+    <p><?= $amounts['shipping'] === 0 ? '通常送料は無料です。' : '商品合計（値引き後）があと' . number_format(5000 - ($amounts['subtotal'] - $amounts['discount'])) . '円で通常送料が無料です。' ?></p>
     <a class="button" href="/checkout.php">注文手続きへ</a>
 </section>
 <?php endif; pageEnd(); ?>

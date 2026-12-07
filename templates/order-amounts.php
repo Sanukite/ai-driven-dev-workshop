@@ -12,7 +12,8 @@ function showOrderAmounts(array $amounts): void
         <p>クーポン <?= h($amounts['coupon_code']) ?> <b>−<?= yen((int) $amounts['discount']) ?></b></p>
         <p>値引き後の商品合計 <b><?= yen($amounts['subtotal'] - $amounts['discount']) ?></b></p>
     <?php endif; ?>
-    <p>送料 <b><?= yen((int) $amounts['shipping']) ?></b></p>
+    <p>通常送料 <b><?= yen((int) $amounts['shipping']) ?></b></p>
+    <p>クール便 <b><?= yen((int) $amounts['cold_fee']) ?></b></p>
     <p>のし付きギフト包装 <b><?= yen((int) $amounts['gift_fee']) ?></b></p>
     <p>お支払い合計 <strong><?= yen(paidTotal($amounts)) ?></strong></p>
     <?php

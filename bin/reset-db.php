@@ -17,7 +17,8 @@ if (
     $pdo->exec('ALTER TABLE orders ADD COLUMN IF NOT EXISTS gift_fee INT UNSIGNED NOT NULL DEFAULT 0');
     $pdo->exec("ALTER TABLE orders
         ADD COLUMN IF NOT EXISTS coupon_code VARCHAR(16) NOT NULL DEFAULT '',
-        ADD COLUMN IF NOT EXISTS discount BIGINT UNSIGNED NOT NULL DEFAULT 0");
+        ADD COLUMN IF NOT EXISTS discount BIGINT UNSIGNED NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS cold_fee INT UNSIGNED NOT NULL DEFAULT 0");
     // 第2部で作った注文を残し、見本の地酒の登録ミスだけを訂正する。
     query("UPDATE products SET tax_class='お酒', revision=revision+1 WHERE id=7 AND name='香川の地酒（720ml）' AND tax_class='食品'");
     // 古い初期データの空だった見本メモを、本人の注文にだけ補う。
