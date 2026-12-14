@@ -42,4 +42,4 @@ jobs:
           tools: composer:v2
           coverage: none
       - run: bash bin/setup.sh
-      - run: composer check
+      - run: composer run-script check

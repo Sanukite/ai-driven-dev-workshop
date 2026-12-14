@@ -1,15 +1,9 @@
-diff --git a/src/orders.php b/src/orders.php
-index e211a4a..8e64cd0 100644
 --- a/src/orders.php
 +++ b/src/orders.php
-@@ -60,5 +60,9 @@ function createOrder(
-             $subtotal += $row['unit'] * $row['quantity'];
-         }
+@@ -62 +62,5 @@
 -        $shipping = shippingFee($subtotal);
 +        $netSubtotal = 0;
 +        foreach ($rows as $row) {
 +            $netSubtotal += $row['base_price'] * $row['quantity'];
 +        }
 +        $shipping = shippingFee($netSubtotal);
-         $giftFee = giftFee($giftWrap);
-         $total = $subtotal + $shipping + $giftFee;
