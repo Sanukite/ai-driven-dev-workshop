@@ -1,6 +1,10 @@
 services:
   shop:
     build: .
+    # Claude Code のサンドボックス（bubblewrap）が、コンテナの中で囲いを作れるようにする
+    security_opt:
+      - seccomp:unconfined
+      - apparmor:unconfined
     working_dir: /workspace
     environment:
       DB_HOST: db
