@@ -10,6 +10,7 @@
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
+    "enableWeakerNestedSandbox": true,
     "allowUnsandboxedCommands": false,
     "filesystem": {
       "denyRead": [
