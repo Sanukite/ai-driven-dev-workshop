@@ -15,7 +15,7 @@
 
 ## GitHub Copilot CLI
 
-1. 店舗のルートで `copilot` を起動し、フォルダを信頼します（1. Yes）。フックは起動したときに読み込まれるので、設定を写した後に起動し直します。
+1. 店舗のルートで `copilot` を起動します。信頼の確認が出たら「2. Yes, and remember this folder for future sessions」を選びます（1を選ぶと、起動し直したときにフックが読まれないことがあります）。フックは起動したときに読み込まれるので、設定を写した後に起動し直します。
 2. `.github/hooks/workshop.json` に2つのフックがあります。AIがツールを使う直前に `workshop/hooks/copilot-guard.sh` が動き、`.env` と `private/order-research.csv` を名指しした操作を止めます。ツールを使った直後には `workshop/hooks/copilot-check.sh` が動き、編集やシェルの後に `composer check` を走らせます。
 3. Copilotの止め方は、ファイル名で見分ける仕組みです。うっかり読むのは止めますが、名前を書かずに読む抜け道までは塞ぎません。Claude Codeのサンドボックスのように、OSの仕組みで囲うものではありません。
 
