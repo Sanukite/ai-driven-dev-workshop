@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/assets/shop.css">
 </head>
 <body>
-    <div class="notice">研修用の架空のお店です</div>
+    <div class="notice">研修用の架空のお店です<?= getenv('SHOP_LABEL') ? '（' . h((string) getenv('SHOP_LABEL')) . '）' : '' ?></div>
     <header>
         <div class="wrap mast">
             <a class="brand" href="/">かざなみ商店</a>
