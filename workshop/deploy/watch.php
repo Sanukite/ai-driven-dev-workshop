@@ -65,15 +65,20 @@ function ciStatus(string $slug, string $sha, string $token): string
             if ($runs === []) {
                 return 'none';
             }
+            // 店の検証（composer check）の結果だけを見る。別のチェックが緑でも反映しない。
+            $check = null;
             foreach ($runs as $run) {
-                if (($run['status'] ?? '') !== 'completed') {
-                    return 'pending';
-                }
-                if (!in_array($run['conclusion'] ?? '', ['success', 'neutral', 'skipped'], true)) {
-                    return 'red';
+                if (($run['name'] ?? '') === 'composer check') {
+                    $check = $run;
                 }
             }
-            return 'green';
+            if ($check === null) {
+                return 'pending';
+            }
+            if (($check['status'] ?? '') !== 'completed') {
+                return 'pending';
+            }
+            return ($check['conclusion'] ?? '') === 'success' ? 'green' : 'red';
         }
     }
     return 'error';
