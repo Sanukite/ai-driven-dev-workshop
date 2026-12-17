@@ -13,6 +13,8 @@ services:
       DB_PASSWORD: local-shop
       # 研修の間に Claude Code が勝手に新しい版へ更新しないようにする（全員を同じ版にそろえる）
       DISABLE_AUTOUPDATER: "1"
+      # GitHub Copilot CLI も同じく、研修の間は新しい版に入れ替わらないようにする
+      COPILOT_AUTO_UPDATE: "false"
     volumes:
       - .:/workspace
     ports:
