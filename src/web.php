@@ -6,7 +6,7 @@ require_once __DIR__ . '/pricing.php';
 date_default_timezone_set('Asia/Tokyo');
 ini_set('display_errors', '0');
 ini_set('session.use_strict_mode', '1');
-session_name('kazanami_shop');
+session_name('sanuki_select_shop');
 $sessions = storageDir() . '/sessions';
 if (!is_dir($sessions) && !mkdir($sessions, 0700, true) && !is_dir($sessions)) {
     throw new RuntimeException('セッションの保存先を作成できません。');
