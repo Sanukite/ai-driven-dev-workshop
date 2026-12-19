@@ -15,7 +15,7 @@ pageStart('香川の食と手しごと');
 <?php if (!$search && !$category && !$sort && $page === 1): ?>
 <section class="hero">
     <div>
-        <p class="kicker">かざなみ商店のお取り寄せ</p>
+        <p class="kicker">さぬきセレクトのお取り寄せ</p>
         <h1>香川の食と
             <br>手しごと
         </h1>
