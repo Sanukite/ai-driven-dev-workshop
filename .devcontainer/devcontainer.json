@@ -4,6 +4,10 @@
   "service": "shop",
   "workspaceFolder": "/workspace",
   "overrideCommand": false,
+  "remoteEnv": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
   "shutdownAction": "stopCompose",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
