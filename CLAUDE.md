@@ -1,4 +1,4 @@
-# かざなみ商店の改修
+# さぬきセレクトの改修
 作業前に [店の決まり](docs/shop-rules.md) を読み、今回の依頼に関係する条件を確認する。
 
 - 代表商品の登録データは `database/products.php`、税と送料の計算は `src/pricing.php` にある。

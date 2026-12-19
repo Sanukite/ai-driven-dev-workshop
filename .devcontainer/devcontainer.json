@@ -1,5 +1,5 @@
 {
-  "name": "かざなみ商店",
+  "name": "さぬきセレクト",
   "dockerComposeFile": "../compose.yaml",
   "service": "shop",
   "workspaceFolder": "/workspace",

@@ -1,6 +1,6 @@
 </main>
 <footer>
-    <div class="wrap foot"><span class="brand">かざなみ商店</span>
+    <div class="wrap foot"><span class="brand">さぬきセレクト</span>
         <nav aria-label="フッター">
             <a href="/guide.php">ご利用ガイド</a>
             <a href="/admin/index.php">店舗管理</a>
