@@ -41,6 +41,23 @@ trust_one() {
   ' "$d"
 }
 
+# 研修の間の共通設定（参加者の画面をそろえるため。1回だけ書けばよい）
+# Claude Code：契約によっては、許可を求めずに動く auto mode で始まる。今日は許可を求める方式で始める
+php -r '
+$f = getenv("HOME") . "/.claude/settings.json";
+@mkdir(dirname($f), 0700, true);
+$d = is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
+$d["permissions"]["defaultMode"] = "default";
+file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+'
+# Codex：起動時の「Update available!」を出さない（版は研修用に固定している）
+mkdir -p "$HOME/.codex"
+touch "$HOME/.codex/config.toml"
+if ! grep -q '^check_for_update_on_startup' "$HOME/.codex/config.toml"; then
+  { echo 'check_for_update_on_startup = false'; cat "$HOME/.codex/config.toml"; } > "$HOME/.codex/config.toml.tmp"
+  mv "$HOME/.codex/config.toml.tmp" "$HOME/.codex/config.toml"
+fi
+
 for d in "${dirs[@]}"; do
   trust_one "$d"
   echo "Claude Code・Codex・Copilot に $d を信頼済みとして登録しました。"
