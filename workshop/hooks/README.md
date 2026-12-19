@@ -32,4 +32,4 @@ codex sandbox -C "$PWD" -P workshop -- sh -c '
   done'
 ```
 
-売上集計ページを編集したら、コマンド用ターミナルで `cat storage/workshop-check.log` を実行し、PHPUnitとPHPStanの結果を見ます。フックは専用の編集ツールに加え、シェル経由の変更も拾うため、シェルコマンドの終了時にも `composer check` を実行します。ログには直近の検証結果が入ります。
+売上集計ページを編集したら、コマンド用ターミナルで `cat storage/workshop-check.log` を実行し、PHPUnitとPHPStanの結果を見ます。フックは専用の編集ツールに加え、シェル経由の変更も拾うため、シェルコマンドの終了時にも `composer check` を実行します。ログには直近の検証結果が入ります。前回の検証からファイルが変わっていなければ、検証を省きます。
