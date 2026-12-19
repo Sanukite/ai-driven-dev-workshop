@@ -1,6 +1,6 @@
 {
   "name": "workshop/kagawa-ec",
-  "description": "かざなみ商店の研修用ECサイト",
+  "description": "さぬきセレクトの研修用ECサイト",
   "type": "project",
   "require": {
     "php": "^8.3",
