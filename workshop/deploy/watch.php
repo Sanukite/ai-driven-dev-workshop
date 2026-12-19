@@ -145,7 +145,7 @@ say("本番に見立てたお店は、ポート $port で開けます。");
 $lastMessage = '';
 
 while (true) {
-    [$fetchCode, $fetchOut] = run(['git', '-C', $repoDir, 'fetch', '-q', 'origin', 'main']);
+    [$fetchCode, $fetchOut] = run(['git', '-C', $repoDir, 'fetch', '--no-write-fetch-head', '-q', 'origin', 'main']);
     [, $sha] = run(['git', '-C', $repoDir, 'rev-parse', 'refs/remotes/origin/main']);
     $short = substr($sha, 0, 7);
     $message = '';
