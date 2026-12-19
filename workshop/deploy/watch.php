@@ -21,7 +21,7 @@ $interval = $token !== '' ? 30 : 60;
 $prodEnv = getenv();
 $prodEnv['DB_NAME'] = getenv('PROD_DB_NAME') ?: 'workshop_prod';
 $prodEnv['APP_STORAGE_DIR'] = $base . '/storage';
-$prodEnv['SHOP_LABEL'] = '本番に見立てたお店：CIが緑の版だけが出ます';
+$prodEnv['SHOP_LABEL'] = '本番に見立てたお店：CIに合格した版だけが反映されます';
 
 function say(string $message): void
 {
