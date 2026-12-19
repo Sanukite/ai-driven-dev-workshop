@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Tokyo');
  */
 
 $repoDir = dirname(__DIR__, 2);
-$base = getenv('PROD_DIR') ?: '/srv/kazanami-prod';
+$base = getenv('PROD_DIR') ?: '/srv/sanuki-select-prod';
 $port = getenv('PROD_PORT') ?: '8081';
 $token = getenv('GITHUB_TOKEN') ?: '';
 $interval = $token !== '' ? 30 : 60;
@@ -52,7 +52,7 @@ function ciStatus(string $slug, string $sha, string $token): string
 {
     $url = "https://api.github.com/repos/$slug/commits/$sha/check-runs?per_page=100";
     foreach ($token !== '' ? [$token, ''] : [''] as $useToken) {
-        $headers = "User-Agent: kazanami-workshop\r\nAccept: application/vnd.github+json\r\n";
+        $headers = "User-Agent: sanuki-select-workshop\r\nAccept: application/vnd.github+json\r\n";
         if ($useToken !== '') {
             $headers .= "Authorization: Bearer $useToken\r\n";
         }
