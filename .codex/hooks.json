@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/workshop/hooks/check.sh\"",
+            "command": "bash \"$(git rev-parse --show-toplevel)/workshop/hooks/check.sh\" codex",
             "timeout": 120,
             "statusMessage": "編集後の composer check"
           }
