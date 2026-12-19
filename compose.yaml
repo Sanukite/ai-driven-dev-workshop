@@ -15,6 +15,8 @@ services:
       DISABLE_AUTOUPDATER: "1"
       # GitHub Copilot CLI も同じく、研修の間は新しい版に入れ替わらないようにする
       COPILOT_AUTO_UPDATE: "false"
+      # git diff や git log の結果を、ページ送りの画面（(END) と出て q で抜ける画面）にせず、そのまま表示する
+      GIT_PAGER: cat
     volumes:
       - .:/workspace
     ports:
